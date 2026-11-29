@@ -1,0 +1,11 @@
+{
+  "identifier": "default",
+  "description": "Default capability for the VideoSR main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "core:webview:default"
+  ]
+}

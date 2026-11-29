@@ -1,0 +1,98 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS (Apple Silicon)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Cache sidecars and FFmpeg build
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            src-tauri/binaries
+          key: ${{ runner.os }}-sidecars-${{ hashFiles('scripts/**') }}
+
+      - name: Install build dependencies
+        run: brew install x264 cmake
+
+      - name: Prepare sidecars
+        run: ./scripts/prepare-macos.sh
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build app
+        run: npm run build:mac
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: VideoSR-macos-arm64
+          path: src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Cache sidecars
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            src-tauri/binaries
+          key: ${{ runner.os }}-sidecars-${{ hashFiles('scripts/**') }}
+
+      - name: Prepare sidecars
+        shell: pwsh
+        run: ./scripts/prepare-windows.ps1
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build app
+        run: npm run build:win
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: VideoSR-windows-x64
+          path: |
+            src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+          if-no-files-found: error

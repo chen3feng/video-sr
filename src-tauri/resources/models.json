@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "baseUrl": "",
+  "models": [
+    {
+      "id": "realesr-animevideov3",
+      "files": {
+        "macos-arm64": [
+          { "path": "realesr-animevideov3/realesr-animevideov3-x2.param", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x2.bin", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x3.param", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x3.bin", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x4.param", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x4.bin", "size": 0, "sha256": "" },
+          { "path": "coreml/animevideov3.mlmodelc.zip", "size": 0, "sha256": "", "zip": true }
+        ],
+        "windows-x64": [
+          { "path": "realesr-animevideov3/realesr-animevideov3-x2.param", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x2.bin", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x3.param", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x3.bin", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x4.param", "size": 0, "sha256": "" },
+          { "path": "realesr-animevideov3/realesr-animevideov3-x4.bin", "size": 0, "sha256": "" }
+        ]
+      }
+    },
+    {
+      "id": "realesr-general-x4v3",
+      "files": {
+        "macos-arm64": [
+          { "path": "coreml/general-x4v3.mlmodelc.zip", "size": 0, "sha256": "", "zip": true }
+        ],
+        "windows-x64": []
+      }
+    },
+    {
+      "id": "realesrgan-x4plus",
+      "files": {
+        "macos-arm64": [
+          { "path": "realesrgan-x4plus/realesrgan-x4plus.param", "size": 0, "sha256": "" },
+          { "path": "realesrgan-x4plus/realesrgan-x4plus.bin", "size": 0, "sha256": "" },
+          { "path": "coreml/x4plus.mlmodelc.zip", "size": 0, "sha256": "", "zip": true }
+        ],
+        "windows-x64": [
+          { "path": "realesrgan-x4plus/realesrgan-x4plus.param", "size": 0, "sha256": "" },
+          { "path": "realesrgan-x4plus/realesrgan-x4plus.bin", "size": 0, "sha256": "" }
+        ]
+      }
+    },
+    {
+      "id": "realesrgan-x4plus-anime",
+      "files": {
+        "macos-arm64": [
+          {
+            "path": "realesrgan-x4plus-anime/realesrgan-x4plus-anime.param",
+            "size": 0,
+            "sha256": ""
+          },
+          {
+            "path": "realesrgan-x4plus-anime/realesrgan-x4plus-anime.bin",
+            "size": 0,
+            "sha256": ""
+          },
+          { "path": "coreml/x4plus-anime.mlmodelc.zip", "size": 0, "sha256": "", "zip": true }
+        ],
+        "windows-x64": [
+          {
+            "path": "realesrgan-x4plus-anime/realesrgan-x4plus-anime.param",
+            "size": 0,
+            "sha256": ""
+          },
+          { "path": "realesrgan-x4plus-anime/realesrgan-x4plus-anime.bin", "size": 0, "sha256": "" }
+        ]
+      }
+    },
+    {
+      "id": "rife-v4.6",
+      "files": {
+        "macos-arm64": [
+          { "path": "rife-v4.6/flownet.param", "size": 0, "sha256": "" },
+          { "path": "rife-v4.6/flownet.bin", "size": 0, "sha256": "" }
+        ],
+        "windows-x64": [
+          { "path": "rife-v4.6/flownet.param", "size": 0, "sha256": "" },
+          { "path": "rife-v4.6/flownet.bin", "size": 0, "sha256": "" }
+        ]
+      }
+    }
+  ]
+}

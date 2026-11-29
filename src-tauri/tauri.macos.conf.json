@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "externalBin": [
+      "binaries/ffmpeg",
+      "binaries/ffprobe",
+      "binaries/realesrgan-ncnn-vulkan",
+      "binaries/rife-ncnn-vulkan",
+      "binaries/videosr-coreml"
+    ]
+  }
+}

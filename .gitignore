@@ -1,0 +1,24 @@
+# build output
+/node_modules
+/src-tauri/target
+/dist
+/.build
+*.log
+
+# generated sidecars (fetched by scripts/prepare-*)
+/src-tauri/binaries/*
+!/src-tauri/binaries/.gitkeep
+/src-tauri/resources/win/*.dll
+!/src-tauri/resources/win/.gitkeep
+/assets/icon.png
+
+# local analysis artifacts
+/videoai_unpacked
+
+# OS
+.DS_Store
+Thumbs.db
+
+# local env
+.env
+.env.*

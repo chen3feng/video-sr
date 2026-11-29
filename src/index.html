@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>VideoSR</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#brandGrad)" />
+              <path d="M18 15.5v17l14-8.5-14-8.5Z" fill="#fff" fill-opacity=".96" />
+              <rect
+                x="33.5"
+                y="26"
+                width="3.5"
+                height="6"
+                rx="1.4"
+                fill="#fff"
+                fill-opacity=".92"
+              />
+              <rect
+                x="38.5"
+                y="22.5"
+                width="3.5"
+                height="9.5"
+                rx="1.4"
+                fill="#fff"
+                fill-opacity=".92"
+              />
+              <defs>
+                <linearGradient
+                  id="brandGrad"
+                  x1="6"
+                  y1="4"
+                  x2="42"
+                  y2="44"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#39e6ff" />
+                  <stop offset="1" stop-color="#7c5cff" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 data-i18n="app.name">VideoSR</h1>
+            <p data-i18n="app.tagline">AI video super-resolution &amp; frame interpolation</p>
+          </div>
+        </div>
+        <div class="top-status" id="env-status"></div>
+        <div class="top-actions">
+          <button class="btn ghost" id="btn-models">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z" />
+              <path d="m3.8 7.5 8.2 4.5 8.2-4.5M12 12v9" />
+            </svg>
+            <span data-i18n="top.models">Models</span>
+          </button>
+          <button class="btn ghost" id="btn-settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="3.1" />
+              <path
+                d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.2.62.77 1 1.55 1H21a2 2 0 1 1 0 4h-.09c-.78 0-1.35.38-1.51 1Z"
+              />
+            </svg>
+            <span data-i18n="top.settings">Settings</span>
+          </button>
+          <label class="lang-picker" title="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3Z"
+              />
+            </svg>
+            <select id="lang-select" aria-label="Language">
+              <option value="zh-CN">中文</option>
+              <option value="en-US">English</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="col-left">
+          <article class="card source-card">
+            <div class="card-head">
+              <div class="head-title">
+                <span class="eyebrow" data-i18n="source.eyebrow">INPUT</span>
+                <h2 data-i18n="source.title">Source video</h2>
+              </div>
+              <button class="btn small" id="btn-pick-source">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span data-i18n="source.addFiles">Add files</span>
+              </button>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button">
+              <div class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="7" y="10" width="34" height="28" rx="5" />
+                  <path d="M20 19.5v9l7.5-4.5-7.5-4.5Z" fill="currentColor" stroke="none" />
+                  <path d="M14 10V7.5A2.5 2.5 0 0 1 16.5 5h15A2.5 2.5 0 0 1 34 7.5V10" />
+                </svg>
+              </div>
+              <div class="drop-title" data-i18n="source.dropTitle">Drop a video here</div>
+              <div class="drop-hint" data-i18n="source.dropHint">
+                MP4, MKV, MOV, AVI, WebM and more
+              </div>
+              <button class="btn primary small" id="btn-choose-source" data-i18n="source.choose">
+                Choose video
+              </button>
+            </div>
+
+            <div class="source-loaded" id="source-loaded" hidden>
+              <div class="source-info">
+                <div class="source-thumb" id="source-thumb"></div>
+                <div class="source-text">
+                  <div class="source-name" id="source-name"></div>
+                  <div class="source-path" id="source-path"></div>
+                  <div class="meta-row" id="source-meta"></div>
+                </div>
+                <button class="btn small ghost" id="btn-replace-source" data-i18n="source.replace">
+                  Replace
+                </button>
+              </div>
+
+              <div class="preview-stage" id="preview-stage">
+                <img class="preview-img" id="img-original" alt="" />
+                <div class="preview-after" id="preview-after">
+                  <img class="preview-img" id="img-preview" alt="" />
+                </div>
+                <div
+                  class="preview-divider"
+                  id="preview-divider"
+                  role="separator"
+                  aria-orientation="vertical"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="55"
+                  tabindex="0"
+                >
+                  <span></span>
+                </div>
+                <div class="preview-badge preview-badge-left" data-i18n="source.original">
+                  Original
+                </div>
+                <div class="preview-badge preview-badge-right" data-i18n="source.after">
+                  VideoSR
+                </div>
+                <div class="preview-empty" id="preview-empty">
+                  <div class="preview-empty-icon">✦</div>
+                  <div data-i18n="source.previewEmpty">
+                    Click Preview to render an upscaled frame
+                  </div>
+                </div>
+                <div class="preview-loading" id="preview-loading" hidden>
+                  <div class="spinner"></div>
+                  <span data-i18n="source.rendering">Rendering preview…</span>
+                </div>
+              </div>
+
+              <div class="preview-controls">
+                <div class="control-row">
+                  <span class="control-label" data-i18n="source.split">Compare</span>
+                  <input type="range" id="split-slider" min="0" max="100" value="55" />
+                </div>
+                <div class="control-row time-row">
+                  <span class="control-label" data-i18n="source.time">Time</span>
+                  <input type="range" id="time-slider" min="0" max="1000" value="100" />
+                  <span class="time-label" id="time-label">00:01</span>
+                  <button class="btn primary small" id="btn-preview">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M5 4.8v14.4L19 12 5 4.8Z" />
+                    </svg>
+                    <span data-i18n="actions.preview">Preview</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card queue-card">
+            <div class="card-head">
+              <div class="head-title">
+                <span class="eyebrow" data-i18n="queue.eyebrow">BATCH</span>
+                <h2>
+                  <span data-i18n="queue.title">Queue</span>
+                  <span class="count-badge" id="queue-count">0</span>
+                </h2>
+              </div>
+              <div class="head-actions">
+                <button class="btn small ghost" id="btn-queue-add">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  <span data-i18n="queue.addFiles">Add files</span>
+                </button>
+                <button class="btn small ghost" id="btn-queue-clear" data-i18n="queue.clearDone">
+                  Clear finished
+                </button>
+              </div>
+            </div>
+            <div class="queue-list" id="queue-list"></div>
+            <div class="queue-empty" id="queue-empty">
+              <div class="queue-empty-art">▤</div>
+              <div data-i18n="queue.empty">
+                Add videos to build a batch. Each one uses the settings on the right.
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="col-right">
+          <article class="card settings-card">
+            <div class="card-head">
+              <div class="head-title">
+                <span class="eyebrow" data-i18n="settings.eyebrow">PIPELINE</span>
+                <h2 data-i18n="settings.title">Settings</h2>
+              </div>
+              <button class="btn small ghost" id="btn-save-preset" data-i18n="settings.savePreset">
+                Save preset
+              </button>
+            </div>
+
+            <div class="preset-row" id="preset-row"></div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="model-select" data-i18n="settings.model"
+                >Model</label
+              >
+              <div class="select-wrap"><select id="model-select"></select></div>
+              <div class="hint" id="model-hint"></div>
+            </div>
+
+            <div class="setting-grid">
+              <div class="setting-group">
+                <label class="setting-label" data-i18n="settings.scale">Scale</label>
+                <div class="segmented" id="scale-seg"></div>
+              </div>
+              <div class="setting-group">
+                <label class="setting-label" data-i18n="settings.interp">Frame interpolation</label>
+                <div class="segmented" id="interp-seg"></div>
+                <div class="hint" id="interp-hint"></div>
+              </div>
+            </div>
+
+            <div class="setting-grid">
+              <div class="setting-group">
+                <label class="setting-label" for="engine-select" data-i18n="settings.engine"
+                  >Engine</label
+                >
+                <div class="select-wrap"><select id="engine-select"></select></div>
+              </div>
+              <div class="setting-group" id="compute-group">
+                <label class="setting-label" for="compute-select" data-i18n="settings.compute"
+                  >CoreML compute</label
+                >
+                <div class="select-wrap"><select id="compute-select"></select></div>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="gpu-select" data-i18n="settings.gpu">GPU</label>
+              <div class="select-wrap"><select id="gpu-select"></select></div>
+            </div>
+
+            <div class="setting-group toggle-row">
+              <div>
+                <label class="setting-label" data-i18n="settings.stabilize"
+                  >Stabilize footage</label
+                >
+                <div class="hint" data-i18n="settings.stabilizeHint">
+                  Two-pass vid.stab analysis and transform.
+                </div>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" id="stabilize-toggle" /><span></span
+              ></label>
+            </div>
+
+            <div class="setting-group" id="smooth-group">
+              <div class="range-head">
+                <label class="setting-label" for="smooth-range" data-i18n="settings.smooth"
+                  >Smoothing</label
+                >
+                <span class="range-value" id="smooth-value">10</span>
+              </div>
+              <input type="range" id="smooth-range" min="1" max="30" value="10" />
+            </div>
+
+            <div class="setting-group">
+              <div class="range-head">
+                <label class="setting-label" for="crf-range" data-i18n="settings.quality"
+                  >Quality (CRF)</label
+                >
+                <span class="range-value" id="crf-value">16</span>
+              </div>
+              <input type="range" id="crf-range" min="0" max="35" value="16" />
+              <div class="hint" id="crf-hint"></div>
+            </div>
+
+            <div class="setting-group">
+              <div class="range-head">
+                <label class="setting-label" for="detail-range" data-i18n="settings.detail"
+                  >Detail</label
+                >
+                <span class="range-value" id="detail-value">25</span>
+              </div>
+              <input type="range" id="detail-range" min="0" max="100" value="25" />
+              <div class="hint" data-i18n="settings.detailHint">
+                Restores fine texture after upscaling. 0 turns it off.
+              </div>
+            </div>
+
+            <details class="advanced">
+              <summary data-i18n="settings.advanced">Output &amp; advanced</summary>
+              <div class="setting-group">
+                <label class="setting-label" data-i18n="settings.outputDir">Output folder</label>
+                <div class="path-row">
+                  <input
+                    type="text"
+                    id="output-dir"
+                    readonly
+                    data-i18n-placeholder="settings.outputDirHint"
+                    placeholder="Same folder as the source"
+                  />
+                  <button class="btn small" id="btn-output-dir" data-i18n="common.browse">
+                    Browse
+                  </button>
+                  <button class="btn small ghost" id="btn-clear-output" data-i18n="common.clear">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <div class="setting-group">
+                <label class="setting-label" for="filename-pattern" data-i18n="settings.filename"
+                  >Filename pattern</label
+                >
+                <input type="text" id="filename-pattern" placeholder="{name}_{scale}x" />
+                <div class="hint" data-i18n="settings.filenameHint">
+                  Tokens: {name} {scale} {interp} {model} {crf}
+                </div>
+              </div>
+              <div class="setting-group toggle-row">
+                <div>
+                  <label class="setting-label" data-i18n="settings.keepTemp"
+                    >Keep temporary frames</label
+                  >
+                  <div class="hint" data-i18n="settings.keepTempHint">
+                    Useful for debugging; uses a lot of disk space.
+                  </div>
+                </div>
+                <label class="switch"
+                  ><input type="checkbox" id="keep-temp-toggle" /><span></span
+                ></label>
+              </div>
+            </details>
+          </article>
+
+          <article class="card action-card">
+            <div class="output-summary">
+              <div class="summary-label" data-i18n="actions.summary">Estimated output</div>
+              <div class="summary-value" id="output-summary">—</div>
+              <div class="summary-sub" id="output-sub"></div>
+            </div>
+            <div class="action-buttons">
+              <button class="btn secondary" id="btn-add-queue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span data-i18n="actions.addToQueue">Add to queue</span>
+              </button>
+              <button class="btn primary" id="btn-start">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 4.8v14.4L19 12 5 4.8Z" />
+                </svg>
+                <span data-i18n="actions.start">Start</span>
+              </button>
+              <button class="btn danger" id="btn-cancel" hidden>
+                <span data-i18n="actions.cancel">Cancel</span>
+              </button>
+            </div>
+          </article>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-left">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text" data-i18n="status.ready">Ready</span>
+        </div>
+        <div class="status-right">
+          <span id="status-engine"></span>
+          <span class="sep"></span>
+          <button class="link-btn" id="btn-logs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 5h16v14H4z" />
+              <path d="M8 9h8M8 13h8M8 17h5" />
+            </svg>
+            <span data-i18n="status.logs">Logs</span>
+          </button>
+          <span class="sep"></span>
+          <span id="app-version">v0.1.0</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="drawer" id="log-drawer" hidden>
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow" data-i18n="logs.eyebrow">DIAGNOSTICS</span>
+          <h3 data-i18n="logs.title">Job log</h3>
+        </div>
+        <div class="drawer-actions">
+          <button class="btn small ghost" id="btn-log-refresh" data-i18n="logs.refresh">
+            Refresh
+          </button>
+          <button class="btn small ghost" id="btn-log-open" data-i18n="logs.openFolder">
+            Open folder
+          </button>
+          <button class="btn small ghost" id="btn-log-close" data-i18n="common.close">Close</button>
+        </div>
+      </div>
+      <pre id="log-content" data-i18n="logs.empty">No log selected.</pre>
+    </div>
+
+    <div class="modal-backdrop" id="modal-models" hidden>
+      <div class="modal modal-wide" role="dialog" aria-modal="true">
+        <header class="modal-head">
+          <div>
+            <span class="eyebrow" data-i18n="models.eyebrow">MODEL LIBRARY</span>
+            <h2 data-i18n="models.title">Models</h2>
+            <p class="modal-sub" data-i18n="models.subtitle">
+              Upscale and interpolation models. Bundled models work offline.
+            </p>
+          </div>
+          <button class="icon-btn" data-close="modal-models" aria-label="Close">✕</button>
+        </header>
+        <div class="modal-body">
+          <div class="model-list" id="model-list"></div>
+          <div class="model-footer" id="model-footer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-settings" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <header class="modal-head">
+          <div>
+            <span class="eyebrow" data-i18n="prefs.eyebrow">PREFERENCES</span>
+            <h2 data-i18n="prefs.title">Settings</h2>
+          </div>
+          <button class="icon-btn" data-close="modal-settings" aria-label="Close">✕</button>
+        </header>
+        <div class="modal-body">
+          <div class="pref-group">
+            <label class="setting-label" data-i18n="prefs.language">Language</label>
+            <div class="select-wrap">
+              <select id="prefs-lang">
+                <option value="zh-CN">中文</option>
+                <option value="en-US">English</option>
+              </select>
+            </div>
+            <div class="hint" data-i18n="prefs.languageHint">Defaults to your system language.</div>
+          </div>
+          <div class="pref-group">
+            <label class="setting-label" data-i18n="prefs.environment">Environment</label>
+            <div class="env-list" id="env-list"></div>
+          </div>
+          <div class="pref-group">
+            <label class="setting-label" data-i18n="prefs.diagnostics">Diagnostics</label>
+            <div class="path-row">
+              <input type="text" id="prefs-logs-dir" readonly />
+              <button class="btn small" id="btn-prefs-open-logs" data-i18n="prefs.openLogs">
+                Open logs
+              </button>
+            </div>
+          </div>
+          <div class="pref-group about">
+            <div class="about-mark">VideoSR</div>
+            <p data-i18n="prefs.aboutText">
+              A local-first video upscaler and frame interpolator. Your footage never leaves your
+              computer.
+            </p>
+            <div class="about-links">
+              <button class="link-btn" id="btn-about-licenses" data-i18n="prefs.licenses">
+                Open source licenses
+              </button>
+              <span class="sep"></span>
+              <span id="prefs-version">v0.1.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-prompt" hidden>
+      <div class="modal modal-narrow" role="dialog" aria-modal="true">
+        <header class="modal-head">
+          <div>
+            <span class="eyebrow" data-i18n="presets.eyebrow">PRESET</span>
+            <h2 id="prompt-title" data-i18n="presets.saveTitle">Save preset</h2>
+          </div>
+          <button class="icon-btn" data-close="modal-prompt" aria-label="Close">✕</button>
+        </header>
+        <div class="modal-body">
+          <div class="pref-group">
+            <label class="setting-label" for="prompt-input" data-i18n="presets.name"
+              >Preset name</label
+            >
+            <input type="text" id="prompt-input" maxlength="60" />
+          </div>
+          <div class="modal-actions">
+            <button class="btn ghost" data-close="modal-prompt" data-i18n="common.cancel">
+              Cancel
+            </button>
+            <button class="btn primary" id="prompt-confirm" data-i18n="common.save">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+
+    <div class="boot" id="boot-overlay">
+      <div class="boot-mark">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#bootGrad)" />
+          <path d="M18 15.5v17l14-8.5-14-8.5Z" fill="#fff" />
+          <defs>
+            <linearGradient
+              id="bootGrad"
+              x1="6"
+              y1="4"
+              x2="42"
+              y2="44"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#39e6ff" />
+              <stop offset="1" stop-color="#7c5cff" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="spinner"></div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

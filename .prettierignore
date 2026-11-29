@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+src-tauri/resources/models/
+src-tauri/resources/LICENSES/
+.build/
+dist/
