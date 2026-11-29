@@ -103,9 +103,9 @@ fn prune_stale_dirs(root: &Path, max_age: Duration) {
 /// live in the resource directory.  Prepend the relevant folders to PATH so
 /// every child process can find them without copying DLLs next to the exe.
 #[cfg(windows)]
-fn extend_windows_path(resource_dir: &PathBuf) {
+fn extend_windows_path(resource_dir: &Path) {
     static ONCE: Once = Once::new();
-    let resource_dir = resource_dir.clone();
+    let resource_dir = resource_dir.to_path_buf();
     ONCE.call_once(move || {
         let mut dirs: Vec<PathBuf> = vec![
             resource_dir.clone(),
@@ -127,7 +127,7 @@ fn extend_windows_path(resource_dir: &PathBuf) {
 }
 
 #[cfg(not(windows))]
-fn extend_windows_path(_resource_dir: &PathBuf) {}
+fn extend_windows_path(_resource_dir: &Path) {}
 
 impl Paths {
     pub fn resolve(app: &tauri::AppHandle) -> Result<Self, String> {

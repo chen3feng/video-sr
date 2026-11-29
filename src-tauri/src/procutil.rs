@@ -300,8 +300,24 @@ pub fn open_external(target: &str) -> Result<(), String> {
         .map_err(|e| format!("open {target}: {e}"))
 }
 
+/// Render a path for an external process argument.
+///
+/// On Windows, `std::env::current_exe` (and therefore Tauri's resource
+/// directory) can be a verbatim `\\?\` path.  The ncnn sidecars do not
+/// understand that prefix and treat the argument as relative, so strip it
+/// before handing paths to child processes.
 pub fn path_string(path: &Path) -> String {
-    path.to_string_lossy().to_string()
+    let text = path.to_string_lossy();
+    #[cfg(windows)]
+    {
+        if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+            return format!(r"\\{rest}");
+        }
+        if let Some(rest) = text.strip_prefix(r"\\?\") {
+            return rest.to_string();
+        }
+    }
+    text.to_string()
 }
 
 pub fn unique_suffix_path(path: &Path) -> PathBuf {
@@ -427,5 +443,19 @@ mod tests {
     fn path_string_round_trips_utf8() {
         let path = Path::new("/tmp/视频 01.mp4");
         assert_eq!(path_string(path), "/tmp/视频 01.mp4");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn path_string_strips_windows_verbatim_prefix() {
+        let path = Path::new(r"\\?\E:\video\models\model.param");
+        assert_eq!(path_string(path), r"E:\video\models\model.param");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn path_string_strips_windows_verbatim_unc_prefix() {
+        let path = Path::new(r"\\?\UNC\server\share\model.bin");
+        assert_eq!(path_string(path), r"\\server\share\model.bin");
     }
 }
