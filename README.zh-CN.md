@@ -88,7 +88,7 @@ CI（`.github/workflows/ci.yml`）在每次 push 与 pull request 时运行：
 - `frontend`：Node 20，`npm ci`，然后 `npm run check`。
 - `rust`：macOS runner，`cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`。
 
-`build.yml` 负责打包，在推送到 `main`、版本 tag 和手动触发时运行。
+`build.yml` 负责打包，在版本 tag 和手动触发时运行。
 
 ## 模型
 

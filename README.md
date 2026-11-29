@@ -106,8 +106,8 @@ CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 - `frontend`: Node 20, `npm ci`, then `npm run check`.
 - `rust`: macOS runner, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`.
 
-`build.yml` is kept for packaging and runs on pushes to `main`, version tags
-and manual dispatch.
+`build.yml` is kept for packaging and runs on version tags and manual
+dispatch.
 
 ## Models
 
