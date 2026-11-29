@@ -41,6 +41,17 @@ jobs:
         with:
           workspaces: src-tauri
 
+      # tauri-build only checks that declared sidecars exist; the real
+      # binaries are produced by scripts/prepare-*.sh and are not needed to
+      # compile or unit-test the Rust crate.
+      - name: Create sidecar placeholders
+        run: |
+          triple=$(rustc -vV | sed -n 's/^host: //p')
+          mkdir -p src-tauri/binaries
+          for name in ffmpeg ffprobe realesrgan-ncnn-vulkan rife-ncnn-vulkan videosr-coreml; do
+            touch "src-tauri/binaries/${name}-${triple}"
+          done
+
       - name: Check formatting
         run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
 
